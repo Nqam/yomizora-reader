@@ -565,10 +565,9 @@ class ProgressRepositoryImpl @Inject constructor(
         val (newReps, newIntervalDays, nextReviewAt) = if (isCorrect) {
             val reps = existing.repetitions + 1
             val days = when (existing.repetitions) {
-                0 -> 1
-                1 -> 3
-                2 -> 14
-                else -> (existing.intervalDays * 2).coerceAtMost(90)
+                0 -> 3
+                1 -> 14
+                else -> 30
             }
             Triple(reps, days, now + days * dayMs)
         } else {

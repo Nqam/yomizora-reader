@@ -24,6 +24,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.yomizora.reader.data.content.GrammarCatalog
@@ -169,7 +170,7 @@ fun FuriganaParagraph(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Bottom,
                         modifier = Modifier
-                            .padding(horizontal = if (item.rubyText != null) 1.dp else 0.dp)
+                            .padding(horizontal = if (item.rubyText != null) 2.dp else 0.dp)
                     ) {
                         if (showRubyGlobal) {
                             Text(
@@ -182,6 +183,8 @@ fun FuriganaParagraph(
                                     Color.Transparent
                                 },
                                 textAlign = TextAlign.Center,
+                                softWrap = false,
+                                overflow = TextOverflow.Visible,
                                 maxLines = 1
                             )
                         }
@@ -245,7 +248,7 @@ fun FuriganaInlineRow(
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Bottom,
-                modifier = Modifier.padding(horizontal = if (rubyText != null) 1.dp else 0.dp)
+                modifier = Modifier.padding(horizontal = if (rubyText != null) 2.dp else 0.dp)
             ) {
                 if (showRubyGlobal) {
                     Text(
@@ -258,6 +261,8 @@ fun FuriganaInlineRow(
                             Color.Transparent
                         },
                         textAlign = TextAlign.Center,
+                        softWrap = false,
+                        overflow = TextOverflow.Visible,
                         maxLines = 1
                     )
                 }
