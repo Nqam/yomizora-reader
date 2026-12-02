@@ -675,25 +675,34 @@ fun SettingsScreen(
             item {
                 SettingsSectionCard(title = "Сброс прогресса") {
                     Text(
-                        text = "Сброс очищает прогресс только выбранного уровня. Другие уровни и настройки остаются без изменений.",
+                        text = "Сброс очищает прогресс только выбранного уровня. Остальные уровни и настройки не затрагиваются.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(Modifier.height(10.dp))
-                    JlptLevel.activeLevels.forEach { level ->
-                        OutlinedButton(
-                            onClick = { pendingResetLevel = level },
-                            shape = RoundedCornerShape(12.dp),
-                            colors = ButtonDefaults.outlinedButtonColors(
-                                contentColor = MaterialTheme.colorScheme.primary
-                            ),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 4.dp)
-                        ) {
-                            Icon(Icons.Rounded.RestartAlt, contentDescription = null)
-                            Spacer(Modifier.width(8.dp))
-                            Text("Сбросить прогресс ${level.code}")
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        JlptLevel.activeLevels.forEach { level ->
+                            OutlinedButton(
+                                onClick = { pendingResetLevel = level },
+                                shape = RoundedCornerShape(10.dp),
+                                contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                                    horizontal = 4.dp,
+                                    vertical = 10.dp
+                                ),
+                                colors = ButtonDefaults.outlinedButtonColors(
+                                    contentColor = MaterialTheme.colorScheme.primary
+                                ),
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text(
+                                    text = level.code,
+                                    fontWeight = FontWeight.SemiBold,
+                                    maxLines = 1
+                                )
+                            }
                         }
                     }
                 }

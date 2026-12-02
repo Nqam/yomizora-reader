@@ -23,6 +23,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.DoneAll
 import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Style
@@ -356,6 +357,22 @@ fun WordsReviewScreen(
                                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
                                     )
                                 }
+                            }
+                        }
+
+                        if (!state.isChecked) {
+                            OutlinedButton(
+                                onClick = viewModel::markCurrentWordAsKnown,
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.DoneAll,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(Modifier.width(8.dp))
+                                Text("Знаю слово (больше не показывать)")
                             }
                         }
 

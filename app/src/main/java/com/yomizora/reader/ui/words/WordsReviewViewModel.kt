@@ -62,10 +62,11 @@ class WordsReviewViewModel @Inject constructor(
     }
 
     fun startFreePracticeAll() {
-        if (allWords.isEmpty()) return
+        val activeWords = allWords.filter { it.nextReviewAt < Long.MAX_VALUE }
+        if (activeWords.isEmpty()) return
         freePracticeQueue.clear()
-        val unmastered = allWords.filter { it.repetitions < 3 }.shuffled()
-        val masteredSample = allWords.filter { it.repetitions >= 3 }.shuffled()
+        val unmastered = activeWords.filter { it.repetitions < 3 }.shuffled()
+        val masteredSample = activeWords.filter { it.repetitions >= 3 }.shuffled()
         if (unmastered.isEmpty()) {
             freePracticeQueue.addAll(masteredSample)
         } else {
@@ -114,7 +115,7 @@ class WordsReviewViewModel @Inject constructor(
             .sortedWith(compareByDescending<WordReviewItem> { it.repetitions }.thenBy { it.word })
         val mastered = masteredList.size
         val nextUpcoming = allWords
-            .filter { it.nextReviewAt > now }
+            .filter { it.nextReviewAt in (now + 1) until Long.MAX_VALUE }
             .minByOrNull { it.nextReviewAt }
         val hoursLeft = nextUpcoming?.let {
             ((it.nextReviewAt - now) / (60L * 60L * 1000L)).coerceAtLeast(1L)
@@ -196,6 +197,28 @@ class WordsReviewViewModel @Inject constructor(
                         scheduledDays = days
                     )
                 }
+            }
+        }
+    }
+
+    fun markCurrentWordAsKnown() {
+        val state = _uiState.value
+        val card = state.currentCard ?: return
+        viewModelScope.launch {
+            progressRepository.markWordAsKnown(card.item.wordId)
+            if (state.isFreePracticeMode) {
+                nextCard()
+            } else {
+                _uiState.update {
+                    it.copy(
+                        selectedOptionIndex = null,
+                        isChecked = false,
+                        isCorrect = false,
+                        scheduledDays = 0,
+                        currentCard = null
+                    )
+                }
+                rebuildState()
             }
         }
     }

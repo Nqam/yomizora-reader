@@ -43,4 +43,5 @@ interface ProgressRepository {
     fun observeWordReviews(): Flow<List<WordReviewItem>>
     suspend fun syncWordsFromCompletedMaterials()
     suspend fun recordWordReviewResult(wordId: String, isCorrect: Boolean): Int
+    suspend fun markWordAsKnown(wordId: String)
 }

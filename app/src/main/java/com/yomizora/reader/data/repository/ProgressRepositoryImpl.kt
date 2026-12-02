@@ -585,6 +585,20 @@ class ProgressRepositoryImpl @Inject constructor(
         return newIntervalDays
     }
 
+    override suspend fun markWordAsKnown(wordId: String) {
+        val profileId = currentProfileId()
+        val existing = wordReviewDao.getById(profileId, wordId) ?: return
+        val now = System.currentTimeMillis()
+        wordReviewDao.upsert(
+            existing.copy(
+                repetitions = maxOf(existing.repetitions, 3),
+                intervalDays = 36500,
+                nextReviewAt = Long.MAX_VALUE,
+                lastReviewedAt = now
+            )
+        )
+    }
+
     private suspend fun recordActivity(profileId: String, openedDelta: Int, completedDelta: Int) {
         val today = LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE)
         val existing = activityDao.getByDate(profileId, today)
