@@ -139,7 +139,7 @@ class ContentImporter @Inject constructor(
             packDao.upsert(
                 ContentPackEntity(
                     packId = pkg.packId,
-                    version = pkg.packVersion,
+                    version = if (rejected == 0) pkg.packVersion else (pkg.packVersion - 1).coerceAtLeast(0),
                     importedAt = System.currentTimeMillis(),
                     itemCount = inserted + updated
                 )

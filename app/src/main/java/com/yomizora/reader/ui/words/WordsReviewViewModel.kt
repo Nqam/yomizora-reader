@@ -206,6 +206,13 @@ class WordsReviewViewModel @Inject constructor(
         val card = state.currentCard ?: return
         viewModelScope.launch {
             progressRepository.markWordAsKnown(card.item.wordId)
+            // Apply locally right away so the word cannot flash back before Room emits
+            allWords = allWords.map {
+                if (it.wordId == card.item.wordId) {
+                    it.copy(repetitions = maxOf(it.repetitions, 3), nextReviewAt = Long.MAX_VALUE)
+                } else it
+            }
+            freePracticeQueue.removeAll { it.wordId == card.item.wordId }
             if (state.isFreePracticeMode) {
                 nextCard()
             } else {
@@ -221,6 +228,10 @@ class WordsReviewViewModel @Inject constructor(
                 rebuildState()
             }
         }
+    }
+
+    fun restoreWordToReview(wordId: String) {
+        viewModelScope.launch { progressRepository.restoreWordToReview(wordId) }
     }
 
     fun nextCard() {

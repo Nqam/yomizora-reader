@@ -365,9 +365,18 @@ class ProgressRepositoryImpl @Inject constructor(
             if (userState?.lastOpenedLevel == level.code) {
                 userStateDao.upsert(userState.copy(lastOpenedMaterialId = null, lastOpenedLevel = null))
             }
-            wordReviewDao.deleteAllForProfile(profileId)
         }
-        // Re-populate words only from any remaining completed materials in other levels
+        // Drop review progress only for words that no longer occur in any still-completed text
+        val remainingWordIds = mutableSetOf<String>()
+        for (p in progressDao.getAllOnce(profileId).filter { it.state == STATE_COMPLETED }) {
+            val mat = contentRepository.getMaterialById(p.materialId) ?: continue
+            for (par in mat.paragraphs) for (s in par.sentences) for (seg in s.segments) {
+                seg.dictId?.takeIf { it.isNotBlank() }?.let { remainingWordIds += it }
+            }
+        }
+        for (r in wordReviewDao.getAllOnce(profileId)) {
+            if (r.wordId !in remainingWordIds) wordReviewDao.deleteById(profileId, r.wordId)
+        }
         syncWordsFromCompletedMaterials()
     }
 
@@ -384,12 +393,28 @@ class ProgressRepositoryImpl @Inject constructor(
             )
         }
         val words = savedWordDao.getAllOnce(profileId).map { it.wordId }
+        val reviews = wordReviewDao.getAllOnce(profileId)
+            .filter { it.repetitions > 0 || it.nextReviewAt != 0L }
+            .map {
+                BackupWordReview(
+                    wordId = it.wordId,
+                    word = it.word,
+                    reading = it.reading,
+                    translationRu = it.translationRu,
+                    partOfSpeech = it.partOfSpeech,
+                    repetitions = it.repetitions,
+                    intervalDays = it.intervalDays,
+                    nextReviewAt = it.nextReviewAt,
+                    lastReviewedAt = it.lastReviewedAt
+                )
+            }
         return json.encodeToString(
             ProgressBackupDto(
                 profileName = profile?.name ?: DEFAULT_PROFILE_NAME,
                 exportedAt = System.currentTimeMillis(),
                 materials = progress,
-                savedWordIds = words
+                savedWordIds = words,
+                wordReviews = reviews
             )
         )
     }
@@ -398,7 +423,49 @@ class ProgressRepositoryImpl @Inject constructor(
         val backup = json.decodeFromString<ProgressBackupDto>(rawJson)
         val profileId = currentProfileId()
         var restoredCount = 0
+        val savedEntries = if (backup.savedWordIds.isNotEmpty()) {
+            contentRepository.lookupWordsByIds(backup.savedWordIds)
+        } else {
+            emptyMap()
+        }
         progressDatabase.withTransaction {
+            for (wordId in backup.savedWordIds) {
+                val entry = savedEntries[wordId] ?: continue
+                if (!savedWordDao.exists(profileId, wordId)) {
+                    savedWordDao.upsert(
+                        SavedWordEntity(
+                            profileId = profileId,
+                            wordId = entry.id,
+                            word = entry.word,
+                            reading = entry.reading,
+                            translationRu = entry.translationRu,
+                            partOfSpeech = entry.partOfSpeech,
+                            note = entry.note,
+                            savedAt = System.currentTimeMillis()
+                        )
+                    )
+                }
+            }
+            for (r in backup.wordReviews) {
+                val existing = wordReviewDao.getById(profileId, r.wordId)
+                // Keep whichever side has more accumulated progress
+                if (existing == null || r.repetitions >= existing.repetitions) {
+                    wordReviewDao.upsert(
+                        WordReviewEntity(
+                            profileId = profileId,
+                            wordId = r.wordId,
+                            word = r.word,
+                            reading = r.reading,
+                            translationRu = r.translationRu,
+                            partOfSpeech = r.partOfSpeech,
+                            repetitions = r.repetitions,
+                            intervalDays = r.intervalDays,
+                            nextReviewAt = r.nextReviewAt,
+                            lastReviewedAt = r.lastReviewedAt
+                        )
+                    )
+                }
+            }
             for (item in backup.materials) {
                 if (item.state == STATE_COMPLETED || item.state == STATE_IN_PROGRESS || item.isFavorite) {
                     progressDao.upsert(
@@ -520,6 +587,7 @@ class ProgressRepositoryImpl @Inject constructor(
                     for (seg in s.segments) {
                         if (seg.dictId.isNullOrBlank() && seg.reading.isNullOrBlank()) continue
                         val entry = contentRepository.lookupWord(seg.dictId, seg.text, seg.reading) ?: continue
+                        if (!isReviewWorthy(entry)) continue
                         if (!entry.partOfSpeech.startsWith("числительное") && seenIds.add(entry.id)) {
                             val existing = existingByWordId[entry.id]
                             if (existing == null) {
@@ -551,6 +619,21 @@ class ProgressRepositoryImpl @Inject constructor(
         if (toInsert.isNotEmpty()) {
             wordReviewDao.insertIgnoreAll(toInsert)
         }
+        // Clean up junk (function words) that were auto-added earlier and never practised
+        for (r in existingByWordId.values) {
+            val junk = r.repetitions == 0 && r.lastReviewedAt == null &&
+                !isReviewWorthy(
+                    DictionaryEntry(
+                        id = r.wordId,
+                        word = r.word,
+                        reading = r.reading,
+                        translationRu = r.translationRu,
+                        partOfSpeech = r.partOfSpeech,
+                        note = null
+                    )
+                )
+            if (junk) wordReviewDao.deleteById(profileId, r.wordId)
+        }
         for (updated in toUpdate) {
             wordReviewDao.upsert(updated)
         }
@@ -571,7 +654,7 @@ class ProgressRepositoryImpl @Inject constructor(
             }
             Triple(reps, days, now + days * dayMs)
         } else {
-            Triple(0, 0, now)
+            Triple((existing.repetitions - 1).coerceAtLeast(0), 0, now)
         }
 
         wordReviewDao.upsert(
@@ -597,6 +680,25 @@ class ProgressRepositoryImpl @Inject constructor(
                 lastReviewedAt = now
             )
         )
+    }
+
+    override suspend fun restoreWordToReview(wordId: String) {
+        val profileId = currentProfileId()
+        val existing = wordReviewDao.getById(profileId, wordId) ?: return
+        wordReviewDao.upsert(
+            existing.copy(repetitions = 0, intervalDays = 0, nextReviewAt = 0L)
+        )
+    }
+
+    private fun isReviewWorthy(entry: DictionaryEntry): Boolean {
+        val hasKanji = entry.word.any { it in '\u4E00'..'\u9FAF' || it in '\u3400'..'\u4DBF' }
+        if (!hasKanji) {
+            if (entry.word.length <= 2) return false
+            if (entry.word in REVIEW_STOPWORDS) return false
+        }
+        if (entry.word in REVIEW_STOPWORDS) return false
+        if (entry.word.all { it.code < 0x3000 }) return false // Latin/ASCII-only entries (S, AI, SNS)
+        return true
     }
 
     private suspend fun recordActivity(profileId: String, openedDelta: Int, completedDelta: Int) {
@@ -660,7 +762,21 @@ class ProgressRepositoryImpl @Inject constructor(
         val profileName: String,
         val exportedAt: Long,
         val materials: List<BackupMaterialProgress>,
-        val savedWordIds: List<String>
+        val savedWordIds: List<String>,
+        val wordReviews: List<BackupWordReview> = emptyList()
+    )
+
+    @Serializable
+    private data class BackupWordReview(
+        val wordId: String,
+        val word: String,
+        val reading: String,
+        val translationRu: String,
+        val partOfSpeech: String,
+        val repetitions: Int,
+        val intervalDays: Int,
+        val nextReviewAt: Long,
+        val lastReviewedAt: Long? = null
     )
 
     @Serializable
@@ -673,6 +789,12 @@ class ProgressRepositoryImpl @Inject constructor(
     )
 
     companion object {
+        private val REVIEW_STOPWORDS = setOf(
+            "する", "いる", "ある", "なる", "くる", "いく", "みる", "おく", "しまう", "くれる", "あげる", "もらう",
+            "こと", "もの", "ため", "とき", "よう", "ない", "これ", "それ", "あれ", "この", "その", "あの",
+            "ここ", "そこ", "あそこ", "どこ", "いつ", "なに", "どう", "そう", "ほう", "うえ", "なか", "まま",
+            "できる", "ください", "です", "ます", "はい", "いいえ", "また", "さらに", "ただ", "でも"
+        )
         const val DEFAULT_PROFILE_ID = "default"
         const val DEFAULT_PROFILE_NAME = "Основной профиль"
         const val STATE_NOT_STARTED = "NOT_STARTED"

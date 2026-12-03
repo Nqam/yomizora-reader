@@ -17,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -137,15 +138,22 @@ fun FuriganaParagraph(
         }
     }
 
+    val selectedGroupIdxState = remember { mutableStateOf<Int?>(null) }
+    if (selectedSegment == null && selectedGroupIdxState.value != null) {
+        selectedGroupIdxState.value = null
+    }
+
     FlowRow(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.Start,
         verticalArrangement = Arrangement.spacedBy(verticalSpacing)
     ) {
-        renderGroups.forEach { group ->
+        renderGroups.forEachIndexed { groupIdx, group ->
             val matchedGrammar = group.matchedGrammar
             val isGrammarSegment = matchedGrammar != null
-            val isSelected = selectedSegment != null && group.items.any { it.segment == selectedSegment }
+            val isSelected = selectedSegment != null &&
+                group.items.any { it.segment == selectedSegment } &&
+                (selectedGroupIdxState.value == null || selectedGroupIdxState.value == groupIdx)
             val bgColor = if (isSelected) {
                 MaterialTheme.colorScheme.primaryContainer
             } else {
@@ -159,7 +167,10 @@ fun FuriganaParagraph(
                     .background(bgColor)
                     .then(
                         when {
-                            group.isWordInteractive -> Modifier.clickable { onSegmentClick(group.primarySegment) }
+                            group.isWordInteractive -> Modifier.clickable {
+                                selectedGroupIdxState.value = groupIdx
+                                onSegmentClick(group.primarySegment)
+                            }
                             isGrammarSegment -> Modifier.clickable { onGrammarClick(matchedGrammar!!) }
                             else -> Modifier
                         }

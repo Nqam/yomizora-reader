@@ -1,6 +1,6 @@
 {
   "pack_id": "yomizora_addon_n5_n4_v1",
-  "pack_version": 7,
+  "pack_version": 8,
   "materials": [
     {
       "id": "n5_addon_070",
@@ -5001,7 +5001,7 @@
       "author": "Yomizora",
       "license": "CC-BY-4.0 / Original",
       "created_at": "2026-11-18",
-      "version": 5,
+      "version": 6,
       "paragraphs": [
         {
           "sentences": [
@@ -5085,16 +5085,7 @@
                   "dict_id": "dh_be01b848e6"
                 },
                 {
-                  "text": "が",
-                  "reading": null
-                },
-                {
-                  "text": "な",
-                  "reading": null,
-                  "dict_id": "dh_f17ca3c033"
-                },
-                {
-                  "text": "を",
+                  "text": "がなを",
                   "reading": null
                 },
                 {

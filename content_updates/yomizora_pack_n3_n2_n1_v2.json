@@ -1,6 +1,6 @@
 {
   "pack_id": "yomizora_pack_n3_n2_n1_v2",
-  "pack_version": 6,
+  "pack_version": 7,
   "materials": [
     {
       "id": "n3_037",
@@ -84944,7 +84944,7 @@
       "title": "「間」の美学——沈黙と余白が生む表現",
       "description": "Культурно-философское эссе о японской эстетике «ма» (интервала, паузы, пустоты) в театре но, живописи и музыке",
       "order_index": 36,
-      "version": 5,
+      "version": 6,
       "content_hash": "2b45d197e45f1a0d6ad6a9c73361bbb7ca872eb20d57d0967baacd727c808a5d",
       "paragraphs": [
         {
@@ -88823,12 +88823,7 @@
                   "dict_id": "da_21e176b114"
                 },
                 {
-                  "text": "い",
-                  "reading": null,
-                  "dict_id": "dk_c36f889c17"
-                },
-                {
-                  "text": "つつ",
+                  "text": "いつつ",
                   "reading": null
                 },
                 {

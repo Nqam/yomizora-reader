@@ -457,11 +457,14 @@ fun WordsReviewScreen(
                                 )
                             }
                             Text(
-                                text = "×${item.repetitions}",
+                                text = if (item.nextReviewAt == Long.MAX_VALUE) "знаю" else "×${item.repetitions}",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = semantic.completed,
                                 fontWeight = FontWeight.SemiBold
                             )
+                            TextButton(onClick = { viewModel.restoreWordToReview(item.wordId) }) {
+                                Text("Вернуть")
+                            }
                         }
                     }
                 }

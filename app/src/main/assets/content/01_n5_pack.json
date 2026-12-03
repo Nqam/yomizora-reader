@@ -1,6 +1,6 @@
 {
   "pack_id": "starter_n5_v1",
-  "pack_version": 10,
+  "pack_version": 11,
   "materials": [
     {
       "id": "n5_addon_070",
@@ -394,7 +394,7 @@
       "author": "Yomizora",
       "license": "CC-BY-4.0 / Original",
       "created_at": "2026-11-18",
-      "version": 8,
+      "version": 9,
       "paragraphs": [
         {
           "sentences": [
@@ -442,12 +442,7 @@
                   "dict_id": "dw_7dbb01a2eb"
                 },
                 {
-                  "text": "いた",
-                  "reading": null,
-                  "dict_id": "dh_e511de41c7"
-                },
-                {
-                  "text": "だけませんか。",
+                  "text": "いただけませんか。",
                   "reading": null
                 }
               ]
@@ -6186,7 +6181,7 @@
       "author": "Yomizora",
       "license": "CC-BY-4.0 / Original",
       "created_at": "2026-11-18",
-      "version": 8,
+      "version": 9,
       "paragraphs": [
         {
           "sentences": [
@@ -6248,8 +6243,7 @@
                 },
                 {
                   "text": "ち",
-                  "reading": null,
-                  "dict_id": "dh_39e66b69cc"
+                  "reading": null
                 },
                 {
                   "text": "料理",
@@ -6289,8 +6283,7 @@
                 },
                 {
                   "text": "ち",
-                  "reading": null,
-                  "dict_id": "dh_39e66b69cc"
+                  "reading": null
                 },
                 {
                   "text": "料理",
@@ -24884,7 +24877,7 @@
       "author": "Yomizora",
       "license": "CC-BY-4.0 / Original",
       "created_at": "2026-11-18",
-      "version": 8,
+      "version": 9,
       "paragraphs": [
         {
           "sentences": [
@@ -24968,16 +24961,7 @@
                   "dict_id": "dh_be01b848e6"
                 },
                 {
-                  "text": "が",
-                  "reading": null
-                },
-                {
-                  "text": "な",
-                  "reading": null,
-                  "dict_id": "dh_f17ca3c033"
-                },
-                {
-                  "text": "を",
+                  "text": "がなを",
                   "reading": null
                 },
                 {
@@ -38243,7 +38227,7 @@
       "title": "日曜日の大掃除",
       "description": "Генеральная уборка комнаты и неожиданная находка старых вещей",
       "order_index": 92,
-      "version": 8,
+      "version": 9,
       "content_hash": "fc9053ab9f602ad3e6342a2029a61f849f8d8e9ba84e8a06e807908fb12b7fce",
       "paragraphs": [
         {
@@ -38579,12 +38563,7 @@
                   "dict_id": "dh_22a0910926"
                 },
                 {
-                  "text": "ろ",
-                  "reading": null,
-                  "dict_id": "dh_eb43405bc2"
-                },
-                {
-                  "text": "を",
+                  "text": "ろを",
                   "reading": null
                 },
                 {

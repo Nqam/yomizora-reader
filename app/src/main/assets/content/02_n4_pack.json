@@ -1,6 +1,6 @@
 {
   "pack_id": "starter_n4_v1",
-  "pack_version": 10,
+  "pack_version": 11,
   "materials": [
     {
       "id": "n4_dialogue_044",
@@ -14,7 +14,7 @@
       "author": "Yomizora",
       "license": "CC-BY-4.0 / Original",
       "created_at": "2026-11-18",
-      "version": 8,
+      "version": 9,
       "paragraphs": [
         {
           "sentences": [
@@ -159,8 +159,7 @@
                 },
                 {
                   "text": "ッ",
-                  "reading": null,
-                  "dict_id": "dh_72d3605bc6"
+                  "reading": null
                 },
                 {
                   "text": "橋",
@@ -3937,7 +3936,7 @@
       "author": "Yomizora",
       "license": "CC-BY-4.0 / Original",
       "created_at": "2026-11-18",
-      "version": 8,
+      "version": 9,
       "paragraphs": [
         {
           "sentences": [
@@ -4171,16 +4170,7 @@
                   "dict_id": "d_yomu"
                 },
                 {
-                  "text": "ん",
-                  "reading": null
-                },
-                {
-                  "text": "で",
-                  "reading": null,
-                  "dict_id": "dk_142e26dab5"
-                },
-                {
-                  "text": "も",
+                  "text": "んでも",
                   "reading": null
                 },
                 {
@@ -7514,7 +7504,7 @@
       "author": "Yomizora",
       "license": "CC-BY-4.0 / Original",
       "created_at": "2026-11-18",
-      "version": 8,
+      "version": 9,
       "paragraphs": [
         {
           "sentences": [
@@ -7599,13 +7589,8 @@
                   "dict_id": "dh_129389dcac"
                 },
                 {
-                  "text": "っぽ",
+                  "text": "っぽろ",
                   "reading": null
-                },
-                {
-                  "text": "ろ",
-                  "reading": null,
-                  "dict_id": "dh_eb43405bc2"
                 },
                 {
                   "text": "雪",
@@ -15544,7 +15529,7 @@
       "author": "Yomizora",
       "license": "CC-BY-4.0 / Original",
       "created_at": "2026-11-18",
-      "version": 8,
+      "version": 9,
       "paragraphs": [
         {
           "sentences": [
@@ -15665,13 +15650,8 @@
                   "dict_id": "dw_7d46a76f2d"
                 },
                 {
-                  "text": "っ",
+                  "text": "った",
                   "reading": null
-                },
-                {
-                  "text": "た",
-                  "reading": null,
-                  "dict_id": "dh_f876560625"
                 },
                 {
                   "text": "だし",
@@ -21253,7 +21233,7 @@
       "author": "Yomizora",
       "license": "CC-BY-4.0 / Original",
       "created_at": "2026-11-18",
-      "version": 8,
+      "version": 9,
       "paragraphs": [
         {
           "sentences": [
@@ -21293,12 +21273,7 @@
                   "dict_id": "dw_e5e0634dbf"
                 },
                 {
-                  "text": "ひ",
-                  "reading": null,
-                  "dict_id": "dh_be01b848e6"
-                },
-                {
-                  "text": "げは、",
+                  "text": "ひげは、",
                   "reading": null
                 },
                 {
@@ -21339,12 +21314,7 @@
             {
               "segments": [
                 {
-                  "text": "ひ",
-                  "reading": null,
-                  "dict_id": "dh_be01b848e6"
-                },
-                {
-                  "text": "げの",
+                  "text": "ひげの",
                   "reading": null
                 },
                 {
@@ -21548,16 +21518,7 @@
                   "dict_id": "dh_23acc6c3a7"
                 },
                 {
-                  "text": "に、",
-                  "reading": null
-                },
-                {
-                  "text": "ひ",
-                  "reading": null,
-                  "dict_id": "dh_be01b848e6"
-                },
-                {
-                  "text": "げが",
+                  "text": "に、ひげが",
                   "reading": null
                 },
                 {
@@ -21603,16 +21564,7 @@
                   "dict_id": "d_neko"
                 },
                 {
-                  "text": "の",
-                  "reading": null
-                },
-                {
-                  "text": "ひ",
-                  "reading": null,
-                  "dict_id": "dh_be01b848e6"
-                },
-                {
-                  "text": "げは",
+                  "text": "のひげは",
                   "reading": null
                 },
                 {
@@ -23449,7 +23401,7 @@
       "author": "Yomizora",
       "license": "CC-BY-4.0 / Original",
       "created_at": "2026-11-18",
-      "version": 8,
+      "version": 9,
       "paragraphs": [
         {
           "sentences": [
@@ -23772,16 +23724,7 @@
                   "dict_id": "dh_a41e5a3c8b"
                 },
                 {
-                  "text": "に「",
-                  "reading": null
-                },
-                {
-                  "text": "S",
-                  "reading": null,
-                  "dict_id": "dh_71768f4dd2"
-                },
-                {
-                  "text": "」と",
+                  "text": "に「S」と",
                   "reading": null
                 },
                 {
@@ -29725,7 +29668,7 @@
       "author": "Yomizora",
       "license": "CC-BY-4.0 / Original",
       "created_at": "2026-11-18",
-      "version": 8,
+      "version": 9,
       "paragraphs": [
         {
           "sentences": [
@@ -30155,12 +30098,7 @@
                   "dict_id": "dh_92cdbfc988"
                 },
                 {
-                  "text": "いた",
-                  "reading": null,
-                  "dict_id": "dh_e511de41c7"
-                },
-                {
-                  "text": "だけませんか」と",
+                  "text": "いただけませんか」と",
                   "reading": null
                 },
                 {
@@ -51416,7 +51354,7 @@
       "title": "カフェのアルバイトとラテアート",
       "description": "Преодоление первых ошибок в кофейне и первый красивый латте-арт",
       "order_index": 91,
-      "version": 8,
+      "version": 9,
       "content_hash": "73a604c9510e89e19ddea246c0eabd8f3faa6bd91005ec95235bd75eb49a28f8",
       "paragraphs": [
         {
@@ -52059,13 +51997,8 @@
                   "dict_id": "dw_719f30e3c9"
                 },
                 {
-                  "text": "ん",
+                  "text": "んで",
                   "reading": null
-                },
-                {
-                  "text": "で",
-                  "reading": null,
-                  "dict_id": "dk_142e26dab5"
                 },
                 {
                   "text": "もらえた",

@@ -135,4 +135,7 @@ interface WordReviewDao {
 
     @Query("DELETE FROM word_reviews WHERE profileId = :profileId")
     suspend fun deleteAllForProfile(profileId: String)
+
+    @Query("DELETE FROM word_reviews WHERE profileId = :profileId AND wordId = :wordId")
+    suspend fun deleteById(profileId: String, wordId: String)
 }

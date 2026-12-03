@@ -1,6 +1,6 @@
 {
   "pack_id": "yomizora_pack_n3_n2_n1_v1",
-  "pack_version": 7,
+  "pack_version": 8,
   "materials": [
     {
       "id": "n3_007",
@@ -42264,7 +42264,7 @@
       "title": "小さな親切の連鎖",
       "description": "Как один добрый поступок на станции меняет настроение на весь день",
       "order_index": 22,
-      "version": 6,
+      "version": 7,
       "content_hash": "afcb01afce0b4af40e9a22355d118f45d1e754fa64df0ac0cfa3fd6efcb3b22e",
       "paragraphs": [
         {
@@ -43311,12 +43311,7 @@
                   "dict_id": "dw_eff0273cfd"
                 },
                 {
-                  "text": "いた",
-                  "reading": null,
-                  "dict_id": "dh_e511de41c7"
-                },
-                {
-                  "text": "だけなので",
+                  "text": "いただけなので",
                   "reading": null
                 },
                 {
@@ -47554,7 +47549,7 @@
       "title": "読書が与えてくれるもう一つの人生",
       "description": "Ценность художественной литературы и развитие эмпатии",
       "order_index": 24,
-      "version": 6,
+      "version": 7,
       "content_hash": "03427a5661fe5cc140c3d8f61e39b67ef1b7c264e09b101b5ef8f0604e95454f",
       "paragraphs": [
         {
@@ -48485,16 +48480,7 @@
                   "dict_id": "d_yomu"
                 },
                 {
-                  "text": "ん",
-                  "reading": null
-                },
-                {
-                  "text": "で",
-                  "reading": null,
-                  "dict_id": "dk_142e26dab5"
-                },
-                {
-                  "text": "も",
+                  "text": "んでも",
                   "reading": null
                 },
                 {
@@ -137213,7 +137199,7 @@
       "title": "「なぜ」を問い続ける姿勢",
       "description": "Развитие критического мышления в учёбе и повседневной жизни",
       "order_index": 20,
-      "version": 6,
+      "version": 7,
       "content_hash": "86cad3df0a2f6600c7e386b1d3ed09c4c96a52ef94b1b589f410ee2134b8dc2e",
       "paragraphs": [
         {
@@ -139411,16 +139397,7 @@
                   "dict_id": "dw_80dc018187"
                 },
                 {
-                  "text": "ん",
-                  "reading": null
-                },
-                {
-                  "text": "で",
-                  "reading": null,
-                  "dict_id": "dk_142e26dab5"
-                },
-                {
-                  "text": "も、",
+                  "text": "んでも、",
                   "reading": null
                 },
                 {
@@ -271768,7 +271745,7 @@
       "title": "「分かる」と「できる」の隔たり",
       "description": "Почему интеллектуальное понимание не сразу переходит в живой навык",
       "order_index": 17,
-      "version": 6,
+      "version": 7,
       "content_hash": "4f621a70414eca6f075240b5bbbc1c69236ed737355c1d8a762f7352bab51ba2",
       "paragraphs": [
         {
@@ -274262,16 +274239,7 @@
                   "dict_id": "dw_9f7b7f344a"
                 },
                 {
-                  "text": "ん",
-                  "reading": null
-                },
-                {
-                  "text": "で",
-                  "reading": null,
-                  "dict_id": "dk_142e26dab5"
-                },
-                {
-                  "text": "も",
+                  "text": "んでも",
                   "reading": null
                 },
                 {
@@ -312231,7 +312199,7 @@
       "title": "建築と自然光の対話",
       "description": "Как свет и тень в традиционном японском доме меняют ощущение пространства",
       "order_index": 24,
-      "version": 6,
+      "version": 7,
       "content_hash": "2144b0b025fd1f40c072943c41ce10a7dd938373acda2168889723aaac00e302",
       "paragraphs": [
         {
@@ -315839,12 +315807,7 @@
                   "dict_id": "da_21e176b114"
                 },
                 {
-                  "text": "い",
-                  "reading": null,
-                  "dict_id": "dk_c36f889c17"
-                },
-                {
-                  "text": "つつ",
+                  "text": "いつつ",
                   "reading": null
                 },
                 {
