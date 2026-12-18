@@ -21,6 +21,7 @@ data class WordQuizCard(
 data class WordsReviewUiState(
     val isLoading: Boolean = true,
     val totalWordsCount: Int = 0,
+    val activeWordsCount: Int = 0,
     val dueWordsCount: Int = 0,
     val masteredCount: Int = 0,
     val masteredWords: List<WordReviewItem> = emptyList(),
@@ -122,16 +123,22 @@ class WordsReviewViewModel @Inject constructor(
         }
 
         val state = _uiState.value
+        val existingDueMatch = state.currentCard?.let { cur ->
+            due.firstOrNull { it.wordId == cur.item.wordId }
+        }
         val cardToShow = when {
             state.isFreePracticeMode -> state.currentCard
             state.currentCard != null && state.isChecked -> state.currentCard
+            existingDueMatch != null -> state.currentCard.copy(item = existingDueMatch)
             else -> due.firstOrNull()?.let { buildQuizCard(it, allWords) }
         }
+        val activeCount = allWords.count { it.nextReviewAt < Long.MAX_VALUE }
 
         _uiState.update {
             it.copy(
                 isLoading = false,
                 totalWordsCount = allWords.size,
+                activeWordsCount = activeCount,
                 dueWordsCount = due.size,
                 masteredCount = mastered,
                 masteredWords = masteredList,

@@ -62,6 +62,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
@@ -79,6 +80,8 @@ import com.yomizora.reader.ui.components.FuriganaParagraph
 import com.yomizora.reader.ui.components.applyJapaneseTtsSettings
 import com.yomizora.reader.ui.components.openInstallTtsData
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
 import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -143,14 +146,26 @@ fun ReadingScreen(
     }
 
     val scrollState = rememberScrollState()
-    val scrollFraction = if (scrollState.maxValue > 0) {
-        (scrollState.value.toFloat() / scrollState.maxValue.toFloat()).coerceIn(0f, 1f)
-    } else 1f
+    val materialId = state.materialWithProgress?.material?.id
+    val isLocked = state.isLocked
 
-    LaunchedEffect(scrollFraction) {
-        if (state.materialWithProgress != null && !state.isLocked) {
-            delay(400L)
-            viewModel.onScrollProgressChanged(scrollFraction)
+    @OptIn(kotlinx.coroutines.FlowPreview::class)
+    LaunchedEffect(materialId, isLocked) {
+        if (materialId != null && !isLocked) {
+            snapshotFlow {
+                if (scrollState.maxValue > 0) {
+                    (scrollState.value.toFloat() / scrollState.maxValue.toFloat()).coerceIn(0f, 1f)
+                } else {
+                    0f
+                }
+            }
+                .debounce(500L)
+                .distinctUntilChanged()
+                .collect { fraction ->
+                    if (fraction > 0f) {
+                        viewModel.onScrollProgressChanged(fraction)
+                    }
+                }
         }
     }
 
@@ -240,7 +255,9 @@ fun ReadingScreen(
                     Column(modifier = Modifier.fillMaxWidth()) {
                         if (scrollState.maxValue > 0) {
                             LinearProgressIndicator(
-                                progress = { scrollFraction },
+                                progress = {
+                                    (scrollState.value.toFloat() / scrollState.maxValue.toFloat()).coerceIn(0f, 1f)
+                                },
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(3.dp)
@@ -566,18 +583,38 @@ fun ReadingScreen(
             ) {
                 val wordTitle = wordPopup.entry?.word ?: wordPopup.segment.text
                 val reading = wordPopup.entry?.reading ?: wordPopup.segment.reading
-                Column {
-                    Text(
-                        text = wordTitle,
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-                    if (!reading.isNullOrBlank()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = reading,
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.primary
+                            text = wordTitle,
+                            style = MaterialTheme.typography.headlineMedium,
+                            fontWeight = FontWeight.Bold
                         )
+                        if (!reading.isNullOrBlank() && reading != wordTitle) {
+                            Text(
+                                text = reading,
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    }
+                    if (ttsAvailable) {
+                        IconButton(
+                            onClick = {
+                                val speakText = reading?.takeIf { it.isNotBlank() } ?: wordTitle
+                                tts?.speak(speakText, TextToSpeech.QUEUE_FLUSH, null, "popup_word")
+                            }
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
+                                contentDescription = "Озвучить слово",
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        }
                     }
                 }
 

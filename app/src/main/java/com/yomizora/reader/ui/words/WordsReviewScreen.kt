@@ -81,7 +81,7 @@ fun WordsReviewScreen(
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.onBackground
             )
-            if (state.totalWordsCount > 0 && !state.isFreePracticeMode) {
+            if (state.activeWordsCount > 0 && !state.isFreePracticeMode) {
                 OutlinedButton(
                     onClick = viewModel::startFreePracticeAll,
                     shape = RoundedCornerShape(10.dp)
@@ -196,7 +196,7 @@ fun WordsReviewScreen(
                             textAlign = TextAlign.Center
                         )
 
-                        if (state.totalWordsCount > 0) {
+                        if (state.activeWordsCount > 0) {
                             Spacer(Modifier.height(4.dp))
                             Button(
                                 onClick = viewModel::startFreePracticeAll,
@@ -207,7 +207,7 @@ fun WordsReviewScreen(
                             ) {
                                 Icon(Icons.Rounded.Replay, contentDescription = null)
                                 Spacer(Modifier.width(8.dp))
-                                Text("Повторить все слова (${state.totalWordsCount})")
+                                Text("Повторить все слова (${state.activeWordsCount})")
                             }
                         }
                     }

@@ -8,10 +8,12 @@ import com.yomizora.reader.domain.repository.ProgressRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
@@ -43,9 +45,10 @@ class LibraryViewModel @Inject constructor(
         progressRepository.observeMaterialsWithProgress(level)
     }
 
+    @OptIn(FlowPreview::class)
     val uiState: StateFlow<LibraryUiState> = combine(
         _selectedLevel,
-        _searchQuery,
+        _searchQuery.debounce(150L),
         _selectedCategory,
         _isListView,
         levelMaterialsFlow

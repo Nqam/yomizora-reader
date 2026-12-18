@@ -299,6 +299,7 @@ class SettingsViewModel @Inject constructor(
         val backupJson = progressRepository.exportProgressBackupJson()
         withContext(Dispatchers.IO) {
             val os = runCatching { context.contentResolver.openOutputStream(uri, "wt") }.getOrNull()
+                ?: runCatching { context.contentResolver.openOutputStream(uri, "rwt") }.getOrNull()
                 ?: context.contentResolver.openOutputStream(uri)
                 ?: throw IllegalStateException("Не удалось открыть файл для записи")
             os.bufferedWriter(Charsets.UTF_8).use { it.write(backupJson) }
